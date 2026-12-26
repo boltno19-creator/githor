@@ -1,15 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Star } from 'lucide-react';
 import { headingFor, fromLine, type Personalization } from '@/lib/personalization';
-
-const PARAGRAPHS = [
-  'My dearest,',
-  'Before anything else — thank you. Thank you for every ordinary morning you have turned into something I look forward to, and for being the warmest, truest thing in my life.',
-  'There is a quiet kind of magic in the way you move through the world: the softness in your voice, the light you bring into a room, the way everything slows down and settles when we are together. For me, all of it points back to you. You are the brightest part of every memory I treasure — and of every one I have not made yet.',
-  'Inside this box is something small and carefully made — but it is not really about the piece itself. It is about what it stands for. Just like the hands that shaped it, some things only grow more beautiful with time. Like us. Like this.',
-  'So keep it close. Let it catch the light the way you catch everyone\u2019s attention without even trying. And whenever you wear it, remember this: you are loved more deeply than you know, today and always.',
-  'May your days be warm, your heart be light, and everything ahead be everything you hoped for.',
-];
+import type { GiftMessageDraft } from '@/config/giftMessage';
 
 const CONFETTI_COLORS = ['#c5a059', '#e8d6ab', '#b89a58', '#f2ebde'];
 
@@ -240,10 +232,11 @@ function downloadKeepsake(opts: KeepsakeOptions) {
 
 interface LetterProps {
   personalization?: Personalization | null;
+  message: GiftMessageDraft;
   onReplaySparkles?: () => void;
 }
 
-export default function Letter({ personalization, onReplaySparkles }: LetterProps) {
+export default function Letter({ personalization, message, onReplaySparkles }: LetterProps) {
   const [burst, setBurst] = useState(0);
   const [visible, setVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -312,9 +305,7 @@ export default function Letter({ personalization, onReplaySparkles }: LetterProp
               <br />
               {heading.line2}
             </h2>
-            <p className="mt-3 font-letter text-base italic text-[#7a2021]/90 sm:text-lg">
-              A timeless piece, for a timeless bond
-            </p>
+            <p className="mt-3 font-letter text-base italic text-[#7a2021]/90 sm:text-lg">{message.subtitle}</p>
             <div className="mx-auto mt-6 flex w-24 items-center gap-2">
               <span className="h-px flex-1 bg-gold/50" />
               <span className="h-1 w-1 rotate-45 bg-gold/70" />
@@ -323,7 +314,7 @@ export default function Letter({ personalization, onReplaySparkles }: LetterProp
           </header>
 
           <div className="mt-8 space-y-6 font-letter text-[1.15rem] leading-[150%] text-[#40331f] sm:space-y-7 sm:text-[1.3rem]">
-            {PARAGRAPHS.map((p, i) => (
+            {message.paragraphs.map((p, i) => (
               <p
                 key={i}
                 className={`letter-fade ${visible ? 'is-visible' : ''} ${i === 0 ? 'text-center text-[1.3rem] italic sm:text-[1.55rem]' : 'text-justify'}`}
@@ -332,12 +323,12 @@ export default function Letter({ personalization, onReplaySparkles }: LetterProp
                 {p}
               </p>
             ))}
-            <div className={`letter-fade ${visible ? 'is-visible' : ''} pt-4 text-center`} style={{ transitionDelay: `${0.3 + PARAGRAPHS.length * 0.25}s` }}>
+            <div className={`letter-fade ${visible ? 'is-visible' : ''} pt-4 text-center`} style={{ transitionDelay: `${0.3 + message.paragraphs.length * 0.25}s` }}>
               {from ? (
                 <p className="font-cinzel text-lg font-semibold tracking-wide text-[#7a2021] sm:text-xl">{from}</p>
               ) : null}
               <p className="font-cinzel text-lg font-semibold tracking-wide text-[#7a2021] sm:text-xl">
-                Always Yours
+                {message.sender}
               </p>
               {!from ? (
                 <p className="mt-1.5 font-cinzel text-[11px] tracking-wide2 text-[#40331f]/70 sm:text-xs">
@@ -348,7 +339,7 @@ export default function Letter({ personalization, onReplaySparkles }: LetterProp
           </div>
 
           {/* keepsake download */}
-          <div className={`letter-fade ${visible ? 'is-visible' : ''} mt-10 flex justify-center`} style={{ transitionDelay: `${0.5 + PARAGRAPHS.length * 0.25}s` }}>
+          <div className={`letter-fade ${visible ? 'is-visible' : ''} mt-10 flex justify-center`} style={{ transitionDelay: `${0.5 + message.paragraphs.length * 0.25}s` }}>
             <button
               type="button"
               onClick={() => downloadKeepsake({ to: personalization?.to ?? null, from: personalization?.from ?? null })}
@@ -360,7 +351,7 @@ export default function Letter({ personalization, onReplaySparkles }: LetterProp
           </div>
 
           {/* maker's hallmark at the bottom of the sheet */}
-          <div className={`letter-fade ${visible ? 'is-visible' : ''} mt-12 flex flex-col items-center border-t border-gold/30 pt-9 text-center`} style={{ transitionDelay: `${0.65 + PARAGRAPHS.length * 0.25}s` }}>
+          <div className={`letter-fade ${visible ? 'is-visible' : ''} mt-12 flex flex-col items-center border-t border-gold/30 pt-9 text-center`} style={{ transitionDelay: `${0.65 + message.paragraphs.length * 0.25}s` }}>
             <WaxSealMark size={64} />
             <p className="mt-5 font-cinzel text-[10px] tracking-wide2 text-[#40331f]/60 sm:text-[11px]">
               CRAFTED WITH TIMELESS INTENTION BY ORZI 1998

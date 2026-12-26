@@ -5,11 +5,21 @@ import Letter from '@/components/Letter';
 import { GoldenDustLayer, TwinkleLayer, StarWatermark } from '@/components/atmosphere';
 import { usePersonalization } from '@/lib/personalization';
 import { setMuted } from '@/lib/audio';
+import { GIFT_MESSAGE, GIFT_SENDER, GIFT_SUBTITLE, type GiftMessageDraft } from '@/config/giftMessage';
+import DevEditor from '@/components/DevEditor';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [muted, setMutedState] = useState(false);
+  const [draft, setDraft] = useState<GiftMessageDraft | null>(null);
+  const [editorVisible, setEditorVisible] = useState(true);
   const personalization = usePersonalization();
+
+  const message = {
+    paragraphs: draft?.paragraphs ?? GIFT_MESSAGE,
+    subtitle: draft?.subtitle ?? GIFT_SUBTITLE,
+    sender: draft?.sender ?? GIFT_SENDER,
+  };
   const scrollTimeoutRef = useRef<number | null>(null);
 
   // Lock scrolling until the envelope is opened; reset to top on load/reload.
@@ -123,7 +133,7 @@ export default function App() {
         aria-hidden={!opened}
       >
         <TwinkleLayer count={18} />
-        <Letter personalization={personalization} />
+        <Letter personalization={personalization} message={message} />
       </section>
 
       {/* Footer */}
@@ -144,6 +154,10 @@ export default function App() {
           orzi1998.com
         </a>
       </footer>
+
+      {import.meta.env.DEV && editorVisible && (
+        <DevEditor draft={draft} onChange={setDraft} onClose={() => setEditorVisible(false)} />
+      )}
     </main>
   );
 }
