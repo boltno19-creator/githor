@@ -92,7 +92,7 @@ export default function DevEditor({ draft, onChange, onClose }: DevEditorProps) 
     <div className="fixed inset-x-0 bottom-0 z-[70] border-t border-gold/40 bg-navy-deep/95 text-parchment shadow-[0_-10px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm">
       <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-cinzel text-[10px] tracking-wide2 text-gold-soft sm:text-[11px]">
+          <p className="font-amiri text-[10px] tracking-wide2 text-gold-soft sm:text-[11px]">
             MESSAGE EDITOR — DEV ONLY
           </p>
           <div className="flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function DevEditor({ draft, onChange, onClose }: DevEditorProps) 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex items-center gap-2 rounded-sm border border-gold/60 bg-gold/15 px-4 py-2 font-cinzel text-[10px] tracking-wide2 text-gold-faint transition-colors hover:bg-gold/25"
+                className="flex items-center gap-2 rounded-sm border border-gold/60 bg-gold/15 px-4 py-2 font-amiri text-[10px] tracking-wide2 text-gold-faint transition-colors hover:bg-gold/25"
               >
                 {copied ? <Check className="h-3.5 w-3.5" strokeWidth={1.5} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />}
                 {copied ? 'COPIED' : 'COPY CONFIG CODE'}
