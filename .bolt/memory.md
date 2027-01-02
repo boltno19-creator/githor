@@ -15,7 +15,7 @@
 ## Visual design & UX direction
 
 - Palette: Deep Navy `#243247`, Warm Beige `#e7ddcc`, subtle gold accents (hairlines).
-- Typography: serif display — Cinzel (headings) with Amiri or Cormorant for letter body; elegant serif pairing overall.
+- Typography: Cinzel for headings; **Amiri** (Google Fonts) for the letter message body with `font-family: 'Amiri', serif` and **RTL direction** — the message is intended to be Arabic. Greeting line, sign-off, and headings keep the existing elegant serif styling.
 - Main card layout stays clean and uncluttered; editor chrome must never affect the guest-facing presentation.
 - Blank lines in the editor textarea map to letter paragraphs; subtitle and sign-off are also editable inline with live preview.
 
@@ -24,11 +24,12 @@
 - Single source of truth: `src/config/giftMessage.ts` exports `GIFT_MESSAGE`, `GIFT_SENDER`, `GIFT_SUBTITLE`; all rendering derives from it.
 - Dev-only editor bar gated by `import.meta.env.DEV` / excluded via `import.meta.env.PROD` so it never ships in production builds.
 - Editor bar includes: textarea for message, subtitle/sign-off fields, "Copy Config Code" (clipboard of the ready-to-paste config snippet), "Download Config.ts" fallback (for clipboard-blocked browsers), plus collapse/hide controls.
+- Amiri loaded via Google Fonts link so the font ships with the static download; RTL applies only to message paragraphs, not the rest of the card.
 - Framework: Vite + React. Typecheck and production build verified passing.
 - No authentication anywhere; nothing sensitive to store.
 
 ## Open questions & assumptions
 
 - Assumes manual deployment (download → upload) is the permanent workflow, not a temporary step.
-- Amiri vs. Cormorant body font — both mentioned; final choice not confirmed.
-- Clipboard availability varies by browser; download fallback covers this, but no other export paths are planned.
+- Current config message text is still English but renders RTL in Amiri; user is expected to paste the real Arabic message via the editor.
+- Whether the sign-off/subtitle should also switch to Amiri/RTL is unconfirmed — for now they remain in the original serif styling.

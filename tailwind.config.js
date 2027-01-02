@@ -29,6 +29,7 @@ export default {
       fontFamily: {
         cinzel: ['Cinzel', 'serif'],
         letter: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        amiri: ['Amiri', 'Georgia', 'serif'],
       },
       letterSpacing: {
         luxe: '0.35em',

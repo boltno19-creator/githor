@@ -313,7 +313,7 @@ export default function Letter({ personalization, message, onReplaySparkles }: L
             </div>
           </header>
 
-          <div className="mt-8 space-y-6 font-letter text-[1.15rem] leading-[150%] text-[#40331f] sm:space-y-7 sm:text-[1.3rem]">
+          <div dir="rtl" lang="ar" className="mt-8 space-y-6 font-amiri text-[1.15rem] leading-[150%] text-[#40331f] sm:space-y-7 sm:text-[1.3rem]">
             {message.paragraphs.map((p, i) => (
               <p
                 key={i}
